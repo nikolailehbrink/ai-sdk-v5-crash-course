@@ -1,4 +1,4 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import { generateObject } from 'ai';
 import { createScorer } from 'evalite';
 import { readFileSync } from 'fs';
@@ -19,7 +19,7 @@ export const attributionToChainOfThoughtPaper = createScorer<
   name: 'Attribution',
   scorer: async ({ input, output, expected }) => {
     const result = await generateObject({
-      model: google('gemini-2.0-flash'),
+      model: openai('gpt-4o-mini'),
       system: `
         You are a helpful assistant that can answer questions about the chain of thought prompting paper.
 

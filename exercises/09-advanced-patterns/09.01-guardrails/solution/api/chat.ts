@@ -1,4 +1,4 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import {
   convertToModelMessages,
   createUIMessageStream,
@@ -22,7 +22,7 @@ export const POST = async (req: Request): Promise<Response> => {
     execute: async ({ writer }) => {
       console.time('Guardrail Time');
       const guardrailResult = await generateText({
-        model: google('gemini-2.0-flash-lite'),
+        model: openai('gpt-4o-mini'),
         system: GUARDRAIL_SYSTEM,
         messages: modelMessages,
       });
@@ -57,7 +57,7 @@ export const POST = async (req: Request): Promise<Response> => {
       }
 
       const streamTextResult = streamText({
-        model: google('gemini-2.0-flash'),
+        model: openai('gpt-4o-mini'),
         messages: modelMessages,
       });
 

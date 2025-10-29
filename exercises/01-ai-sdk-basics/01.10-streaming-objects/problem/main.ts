@@ -1,7 +1,7 @@
-import { google } from '@ai-sdk/google';
 import { streamText } from 'ai';
+import { openai } from '@ai-sdk/openai';
 
-const model = google('gemini-2.0-flash');
+const model = openai('gpt-4o-mini');
 
 const stream = streamText({
   model,

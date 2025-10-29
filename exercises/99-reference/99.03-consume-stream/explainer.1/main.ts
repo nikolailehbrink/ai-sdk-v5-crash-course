@@ -1,10 +1,10 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import { streamText } from 'ai';
 
 console.log('Process starting...');
 
 const streamTextResult = streamText({
-  model: google('gemini-2.0-flash'),
+  model: openai('gpt-4o-mini'),
   prompt: 'Hello, world!',
   onFinish: () => {
     console.log('Stream finished!');

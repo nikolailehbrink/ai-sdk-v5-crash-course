@@ -1,4 +1,4 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import {
   convertToModelMessages,
   createUIMessageStream,
@@ -56,12 +56,12 @@ export const POST = async (req: Request): Promise<Response> => {
   const stream = createUIMessageStream<MyMessage>({
     execute: async ({ writer }) => {
       const firstStreamResult = streamText({
-        model: google('gemini-2.0-flash-lite'),
+        model: openai('gpt-4o-mini'),
         messages: modelMessages,
       });
 
       const secondStreamResult = streamText({
-        model: google('gemini-2.0-flash'),
+        model: openai('gpt-4o-mini'),
         messages: modelMessages,
       });
 

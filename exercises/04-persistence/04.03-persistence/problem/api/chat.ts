@@ -3,7 +3,7 @@ import {
   streamText,
   type UIMessage,
 } from 'ai';
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import {
   createChat,
   getChat,
@@ -38,7 +38,7 @@ export const POST = async (req: Request): Promise<Response> => {
   // TODO: wait for the stream to finish and append the
   // last message to the chat
   const result = streamText({
-    model: google('gemini-2.0-flash-001'),
+    model: openai('gpt-4.1-mini'),
     messages: convertToModelMessages(messages),
   });
 

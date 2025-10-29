@@ -1,4 +1,4 @@
-import { google } from '@ai-sdk/google';
+import { openai } from '@ai-sdk/openai';
 import {
   convertToModelMessages,
   createUIMessageStream,
@@ -9,8 +9,8 @@ import {
   type UIMessage,
 } from 'ai';
 
-const ADVANCED_MODEL = google('gemini-2.0-flash');
-const BASIC_MODEL = google('gemini-2.0-flash-lite');
+const ADVANCED_MODEL = openai('gpt-4o-mini');
+const BASIC_MODEL = openai('gpt-4o-mini');
 
 export type MyMessage = UIMessage<{
   model: 'advanced' | 'basic';
