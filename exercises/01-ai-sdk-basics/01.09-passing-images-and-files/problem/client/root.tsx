@@ -36,6 +36,8 @@ const App = () => {
           );
           const file = formData.get('file') as File;
 
+          const dataURL = await fileToDataURL(file);
+
           // TODO: figure out how to pass the file
           // _as well as the text_ to the
           // /api/chat route!
@@ -46,7 +48,17 @@ const App = () => {
           // will be useful!
           sendMessage({
             // NOTE: 'parts' will be useful
-            text: input,
+            parts: [
+              {
+                type: 'text',
+                text: input,
+              },
+              {
+                type: 'file',
+                url: dataURL,
+                mediaType: 'image',
+              },
+            ],
           });
 
           setInput('');
