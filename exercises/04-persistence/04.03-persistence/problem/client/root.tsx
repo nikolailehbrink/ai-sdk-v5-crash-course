@@ -6,7 +6,11 @@ import {
 } from '@tanstack/react-query';
 import React, { startTransition, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, useSearchParams } from 'react-router';
+import {
+  BrowserRouter,
+  useNavigate,
+  useSearchParams,
+} from 'react-router';
 import type { DB } from '../api/persistence-layer.ts';
 import { ChatInput, Message, Wrapper } from './components.tsx';
 import './tailwind.css';
@@ -18,6 +22,8 @@ const App = () => {
     crypto.randomUUID(),
   );
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const navigate = useNavigate();
 
   const chatIdFromSearchParams = searchParams.get('chatId');
 
@@ -34,10 +40,10 @@ const App = () => {
     },
   });
 
-  // TODO: pass the chatId from the search params to the
-  // useChat hook, as well as any existing messages
-  // from the backend
-  const { messages, sendMessage } = useChat({});
+  const { messages, sendMessage } = useChat({
+    id: chatIdFromSearchParams ?? backupChatId,
+    messages: data?.messages,
+  });
 
   const [input, setInput] = useState(
     `Who's the best football player in the world?`,
@@ -66,11 +72,12 @@ const App = () => {
             });
             setInput('');
 
-            // TODO: set the search params to the new chatId
-            // if the chatId is not already set
-
-            // TODO: refresh the backup chatId
-            // if the chatId is not already set
+            if (!chatIdFromSearchParams) {
+              setSearchParams({
+                chatId: backupChatId,
+              });
+              setBackupChatId(crypto.randomUUID());
+            }
           });
         }}
       />

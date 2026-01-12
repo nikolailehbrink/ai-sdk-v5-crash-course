@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
-import type { UIMessage } from 'ai';
+import type { MyUIMessage } from '../api/chat.ts';
 
 export const Wrapper = (props: {
   children: React.ReactNode;
@@ -17,8 +17,7 @@ export const Message = ({
   parts,
 }: {
   role: string;
-  // TODO - replace the type of UIMessage with MyUIMessage
-  parts: UIMessage['parts'];
+  parts: MyUIMessage['parts'];
 }) => {
   const prefix = role === 'user' ? 'User: ' : 'AI: ';
 
@@ -37,11 +36,29 @@ export const Message = ({
       </div>
       {parts.map((part, index) => {
         if (part.type === 'tool-writeFile') {
-          // TODO - return a JSX element that shows the tool call
-          // for the tool-writeFile tool call
-          // Follow the pattern of the other tool calls below
-          // Notice how it gives you autocomplete on the tools!
-          return TODO;
+          if (!part.output) {
+            return (
+              <div
+                key={index}
+                className="bg-green-900/20 border border-green-700 rounded p-3 text-sm"
+              >
+                <div className="font-semibold text-green-300 mb-1">
+                  📝 Wrote file
+                </div>
+                <div className="text-green-200">
+                  Path: {part.input?.path || 'Unknown'}
+                </div>
+              </div>
+            );
+          } else {
+            return (
+              <a
+                href={`file://./../../../../data/file-system-db.local/${part.input?.path}`}
+              >
+                {part.input?.path}
+              </a>
+            );
+          }
         }
         if (part.type === 'tool-readFile') {
           return (

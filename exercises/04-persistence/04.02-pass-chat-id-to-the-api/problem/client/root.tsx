@@ -1,5 +1,5 @@
 import { useChat, type UIMessage } from '@ai-sdk/react';
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ChatInput, Message, Wrapper } from './components.tsx';
 import './tailwind.css';
@@ -8,9 +8,13 @@ import { BrowserRouter, useSearchParams } from 'react-router';
 const App = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const fallbackId = crypto.randomUUID();
+
   console.log(searchParams.get('chatId'));
 
-  const { messages, sendMessage } = useChat({});
+  const { messages, sendMessage } = useChat({
+    id: searchParams.get('chatId') ?? fallbackId,
+  });
 
   const [input, setInput] = useState('Hello, how are you?');
 
